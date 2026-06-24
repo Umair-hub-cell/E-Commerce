@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PureShop | Custom E-Commerce From Scratch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>PureShop</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon-container">
+            <button id="cart-toggle-btn">Cart(0)</button>
+        </div>
+    </header>
+    <main>
+        <section class="hero-banner">
+            <h2>Upgrade Your Lifestyle</h2>
+            <p>Explore our exclusive collection of high-quality products designed to enhance your everyday experience.
+            </p>
+            <button class="cta-btn">Shop Now</button>
+        </section>
+<section class="filter-container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products by name...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="electronics">Electronics</button>
+                <button class="filter-btn" data-category="accessories">Accessories</button>
+                <button class="filter-btn" data-category="lifestyle">Lifestyle</button>
+            </div>
+        </section>
+        <section class="products-section">
+            <h2>Featured Products</h2>
+            <div class="products-grid" id="product-container">
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 PureShop. All rights reserved.</p>
+    </footer>
+
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button id="cart-close-btn">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-items-container">
+            <p class="empty-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+
+
+    /*Form Validaion */
+    
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shipping & Billing Details</h3>
+                <button id="checkout-close-btn">&times;</button>
+            </div>
+            <form id="checkout-form" novalidate>
+                <div class="form-group">
+                    <label for="user-name">Full Name</label>
+                    <input type="text" id="user-name" placeholder="Liyas Khan">
+                    <span class="error-msg" id="name-error">Name is required (min 3 chars).</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" placeholder="example@me.com">
+                    <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-address">Shipping Address</label>
+                    <textarea id="user-address" rows="3" placeholder="Enter full address..."></textarea>
+                    <span class="error-msg" id="address-error">Address field cannot be empty.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="card-number">Credit/Debit Card (16 Digits)</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 9101 1121" maxlength="16">
+                    <span class="error-msg" id="card-error">Card number must be exactly 16 digits.</span>
+                </div>
+
+                <button type="submit" class="submit-order-btn">Place Order Now</button>
+            </form>
+            <div class="loader-container" id="loader-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your payment safely...</p>
+            </div>
+
+            <div class="success-container" id="success-container" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3>Order Placed Successfully!</h3>
+                <p>Thank you for shopping with PureShop. Your transaction has been verified.</p>
+                <button id="close-success-btn" class="cta-btn" style="margin-top: 1rem;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="index.js"></script>
+</body>
+
+</html>
